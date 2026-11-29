@@ -23,10 +23,10 @@ public class Conexion {
 
     public Connection obtenerConexion() {
         try {
-            //"jdbc:sqlserver://localhost:1433;databaseName=TuBaseDeDatos;user=TuUsuario;password=TuContraseña";
-            //Connection connection = DriverManager.getConnection(url)
-            //jdbc:oracle:thin:@//localhost:1521/xe
-            con = DriverManager.getConnection("jdbc:mysql://localhost:3306/labor_social", "root", "admin");
+            con = DriverManager.getConnection(
+                    DbProperties.getUrl(),
+                    DbProperties.getUsername(),
+                    DbProperties.getPassword());
         } catch (SQLException ex) {
             Logger.getLogger(Conexion.class.getName()).log(Level.SEVERE, null, ex);
             System.out.println(ex);

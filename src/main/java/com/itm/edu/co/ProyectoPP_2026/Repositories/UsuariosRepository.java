@@ -92,7 +92,11 @@ public class UsuariosRepository {
             ps.setString(3, usuario.getCorreo());
             ps.setString(4, usuario.getContrasenaHash());
             ps.setString(5, usuario.getRol());
-            ps.setDate(6,java.sql.Date.valueOf(usuario.getFechaRegistro()));
+            if (usuario.getFechaRegistro() != null) {
+                ps.setDate(6, java.sql.Date.valueOf(usuario.getFechaRegistro()));
+            } else {
+                ps.setNull(6, java.sql.Types.DATE);
+            }
             ps.setString(7, usuario.getEstado());
             ps.executeUpdate();
 
@@ -137,7 +141,11 @@ public class UsuariosRepository {
             ps.setString(3, usuario.getCorreo());
             ps.setString(4, usuario.getContrasenaHash());
             ps.setString(5, usuario.getRol());
-            ps.setDate(6,java.sql.Date.valueOf(usuario.getFechaRegistro()));
+            if (usuario.getFechaRegistro() != null) {
+                ps.setDate(6, java.sql.Date.valueOf(usuario.getFechaRegistro()));
+            } else {
+                ps.setNull(6, java.sql.Types.DATE);
+            }
             ps.setString(7, usuario.getEstado());
             ps.setInt(8, usuario.getId());
             ps.executeUpdate();

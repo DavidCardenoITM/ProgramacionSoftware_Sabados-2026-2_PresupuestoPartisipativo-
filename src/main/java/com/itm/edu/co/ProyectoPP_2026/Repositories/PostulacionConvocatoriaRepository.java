@@ -82,7 +82,7 @@ public class PostulacionConvocatoriaRepository {
             PreparedStatement ps = connection.prepareStatement(helper.insertarPostulacion());
             ps.setInt(1, postulacion.getIdEstudiante());
             ps.setInt(2, postulacion.getIdConvocatoria());
-            ps.setDate(3, java.sql.Date.valueOf(postulacion.getFechaPostulacion()));
+            if (postulacion.getFechaPostulacion() != null) ps.setDate(3, java.sql.Date.valueOf(postulacion.getFechaPostulacion())); else ps.setNull(3, java.sql.Types.DATE);
             ps.setString(4, postulacion.getEstado());
             ps.setString(5, postulacion.getMotivoRechazo());
             ps.executeUpdate();
@@ -116,7 +116,7 @@ public class PostulacionConvocatoriaRepository {
             PreparedStatement ps = connection.prepareStatement(helper.actualizarPostulacion());
             ps.setInt(1, postulacion.getIdEstudiante());
             ps.setInt(2, postulacion.getIdConvocatoria());
-            ps.setDate(3, java.sql.Date.valueOf(postulacion.getFechaPostulacion()));
+            if (postulacion.getFechaPostulacion() != null) ps.setDate(3, java.sql.Date.valueOf(postulacion.getFechaPostulacion())); else ps.setNull(3, java.sql.Types.DATE);
             ps.setString(4, postulacion.getEstado());
             ps.setString(5, postulacion.getMotivoRechazo());
             ps.setInt(6, postulacion.getId());

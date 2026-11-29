@@ -99,7 +99,11 @@ public class ExperienciaRepository {
             ps.setString(2, experiencia.getTipo());
             ps.setString(3, experiencia.getInstitucion());
             ps.setString(4, experiencia.getCargoTitulo());
-            ps.setDate(5, Date.valueOf(experiencia.getFechaInicio()));
+            if (experiencia.getFechaInicio() != null) {
+                ps.setDate(5, Date.valueOf(experiencia.getFechaInicio()));
+            } else {
+                ps.setNull(5, Types.DATE);
+            }
             // fecha_fin es opcional: una experiencia en curso todavía no tiene fecha de cierre
             if (experiencia.getFechaFin() != null) {
                 ps.setDate(6, Date.valueOf(experiencia.getFechaFin()));

@@ -19,13 +19,13 @@ public class OfertaRepository {
     @Autowired
     private OfertaRepositoryDAOHelper helper;
 
-    @Value("${spring.datasource.url:jdbc:mysql://localhost:3306/presupuesto_participativo}")
+    @Value("${spring.datasource.url:jdbc:mysql://localhost:3306/labor_social?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}")
     private String dbUrl;
 
     @Value("${spring.datasource.username:root}")
     private String dbUser;
 
-    @Value("${spring.datasource.password:}")
+    @Value("${spring.datasource.password:admin}")
     private String dbPassword;
 
     private Connection obtenerConexion() throws SQLException {

@@ -87,7 +87,7 @@ public class NotificacionRepository {
             ps.setInt(1, notificacion.getIdUsuario());
             ps.setString(2, notificacion.getTipo());
             ps.setString(3, notificacion.getMensaje());
-            ps.setDate(4, java.sql.Date.valueOf(notificacion.getFecha()));
+            if (notificacion.getFecha() != null) ps.setDate(4, java.sql.Date.valueOf(notificacion.getFecha())); else ps.setNull(4, java.sql.Types.DATE);
             ps.setBoolean(5, notificacion.getLeido() != null ? notificacion.getLeido() : false);
             ps.executeUpdate();
 
@@ -118,7 +118,7 @@ public class NotificacionRepository {
             ps.setInt(1, notificacion.getIdUsuario());
             ps.setString(2, notificacion.getTipo());
             ps.setString(3, notificacion.getMensaje());
-            ps.setDate(4, java.sql.Date.valueOf(notificacion.getFecha()));
+            if (notificacion.getFecha() != null) ps.setDate(4, java.sql.Date.valueOf(notificacion.getFecha())); else ps.setNull(4, java.sql.Types.DATE);
             ps.setBoolean(5, notificacion.getLeido());
             ps.setInt(6, notificacion.getId());
             ps.executeUpdate();

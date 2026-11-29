@@ -1,2 +1,8 @@
 server:
   port: 9090
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/labor_social?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password:

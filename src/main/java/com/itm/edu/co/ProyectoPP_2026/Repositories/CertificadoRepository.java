@@ -10,12 +10,11 @@ import java.util.List;
 @Repository
 public class CertificadoRepository {
 
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/presupuesto_participativo?useSSL=false&serverTimezone=UTC";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "";
-
     private Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        return DriverManager.getConnection(
+                com.itm.edu.co.ProyectoPP_2026.Utilities.DbProperties.getUrl(),
+                com.itm.edu.co.ProyectoPP_2026.Utilities.DbProperties.getUsername(),
+                com.itm.edu.co.ProyectoPP_2026.Utilities.DbProperties.getPassword());
     }
 
     public List<Certificado> findAll() {

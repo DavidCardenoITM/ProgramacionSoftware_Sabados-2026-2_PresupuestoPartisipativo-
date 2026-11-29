@@ -83,8 +83,8 @@ public class ConvocatoriaRepository {
             PreparedStatement ps = connection.prepareStatement(helper.insertarConvocatoria());
             ps.setInt(1, convocatoria.getIdMunicipio());
             ps.setString(2, convocatoria.getNombre());
-            ps.setDate(3, java.sql.Date.valueOf(convocatoria.getFechaApertura()));
-            ps.setDate(4, java.sql.Date.valueOf(convocatoria.getFechaCierre()));
+            if (convocatoria.getFechaApertura() != null) ps.setDate(3, java.sql.Date.valueOf(convocatoria.getFechaApertura())); else ps.setNull(3, java.sql.Types.DATE);
+            if (convocatoria.getFechaCierre() != null) ps.setDate(4, java.sql.Date.valueOf(convocatoria.getFechaCierre())); else ps.setNull(4, java.sql.Types.DATE);
             ps.setInt(5, convocatoria.getCupos());
             ps.setString(6, convocatoria.getEstado());
             ps.executeUpdate();
@@ -117,8 +117,8 @@ public class ConvocatoriaRepository {
             PreparedStatement ps = connection.prepareStatement(helper.actualizarConvocatoria());
             ps.setInt(1, convocatoria.getIdMunicipio());
             ps.setString(2, convocatoria.getNombre());
-            ps.setDate(3, java.sql.Date.valueOf(convocatoria.getFechaApertura()));
-            ps.setDate(4, java.sql.Date.valueOf(convocatoria.getFechaCierre()));
+            if (convocatoria.getFechaApertura() != null) ps.setDate(3, java.sql.Date.valueOf(convocatoria.getFechaApertura())); else ps.setNull(3, java.sql.Types.DATE);
+            if (convocatoria.getFechaCierre() != null) ps.setDate(4, java.sql.Date.valueOf(convocatoria.getFechaCierre())); else ps.setNull(4, java.sql.Types.DATE);
             ps.setInt(5, convocatoria.getCupos());
             ps.setString(6, convocatoria.getEstado());
             ps.setInt(7, convocatoria.getId());

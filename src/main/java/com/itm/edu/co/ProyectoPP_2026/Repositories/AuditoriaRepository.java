@@ -87,7 +87,7 @@ public class AuditoriaRepository {
             ps.setInt(1, auditoria.getIdUsuario());
             ps.setString(2, auditoria.getAccion());
             ps.setString(3, auditoria.getTablaAfectada());
-            ps.setDate(4, java.sql.Date.valueOf(auditoria.getFecha()));
+            if (auditoria.getFecha() != null) ps.setDate(4, java.sql.Date.valueOf(auditoria.getFecha())); else ps.setNull(4, java.sql.Types.DATE);
             ps.setString(5, auditoria.getDetalles());
             ps.executeUpdate();
 
